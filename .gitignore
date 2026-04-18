@@ -1,0 +1,16 @@
+# System
+.DS_Store
+Thumbs.db
+
+# Python virtual environments
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Editor
+.vscode/
+
+# Temp extraction files
+exp*_extracted.txt

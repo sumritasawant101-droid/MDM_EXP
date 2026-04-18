@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTrack - Dual Color Theme</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f6faff; /* very light background */
+        }
+
+        /* ===== TWO COLOR THEME: LIGHT PURPLE + SOFT TEAL ===== */
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #9d7bff, #5de6d4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #a78bfa, #5de6d4);
+            color: #2d1b69;
+            padding: 110px 0;
+        }
+
+        /* Feature Cards */
+        .feature-box {
+            padding: 25px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.4s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, #e9d5ff, #c7fff6);
+        }
+
+        /* Pricing Section */
+        #pricing {
+            background: linear-gradient(120deg, #ffffff, #e9f7ff);
+            padding: 60px 0;
+        }
+
+        /* Pricing Cards */
+        .pricing-card {
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.4s;
+            background: white;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.06);
+            background: linear-gradient(135deg, #c084fc, #5de6d4);
+        }
+
+        /* Gradient Buttons */
+        .btn-custom {
+            background: linear-gradient(120deg, #9d7bff, #5de6d4);
+            color: white;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            opacity: 0.9;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #9d7bff, #5de6d4);
+            color: white;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">SmartTrack</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero text-center">
+        <div class="container">
+            <h1 class="fw-bold">Track Your Fitness in Style</h1>
+            <p class="lead">SmartTrack gives you real-time insights on your health, activity, and sleep.</p>
+            <button class="btn btn-light btn-lg">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="container my-5">
+        <h2 class="text-center mb-4">Why Choose SmartTrack?</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="feature-box">
+                    <h4>Real-Time Tracking</h4>
+                    <p>Track steps, calories, and heart rate instantly.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-box">
+                    <h4>Sleep Monitoring</h4>
+                    <p>Get detailed analysis of your sleep patterns.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-box">
+                    <h4>Smart App</h4>
+                    <p>Sync data with our user-friendly mobile app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="text-center mb-4">Pricing Plans</h2>
+
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h3>Basic</h3>
+                        <h4>₹999</h4>
+                        <p>Step Tracking</p>
+                        <p>Heart Rate Monitor</p>
+                        <button class="btn btn-custom">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h3>Standard</h3>
+                        <h4>₹1999</h4>
+                        <p>All Basic Features</p>
+                        <p>Sleep Tracking</p>
+                        <button class="btn btn-custom">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h3>Premium</h3>
+                        <h4>₹2999</h4>
+                        <p>All Features</p>
+                        <p>Personal Coaching</p>
+                        <button class="btn btn-custom">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="container my-5">
+        <h2 class="text-center mb-4">Contact Us</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6 contact-box">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter your email">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-custom w-100">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <p>© 2026 SmartTrack | Designed with Bootstrap</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

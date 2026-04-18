@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced To-Do List</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(120deg, #0f0c29, #302b63, #24243e);
+      background-size: 400% 400%;
+      animation: bgFlow 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes bgFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .todo-app {
+      width: 440px;
+      padding: 28px;
+      border-radius: 22px;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.22),
+        rgba(255,255,255,0.05)
+      );
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      color: #ffffff;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+      font-size: 26px;
+      background: linear-gradient(90deg, #00f5a0, #00d9f5, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input,
+    select {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.9);
+      color: #222;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      color: #000;
+      background: linear-gradient(90deg, #00f5a0, #00d9f5);
+      transition: 0.35s;
+    }
+
+    button:hover {
+      transform: scale(1.04);
+      background: linear-gradient(90deg, #a855f7, #00d9f5);
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 20px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    li {
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.25),
+        rgba(255,255,255,0.08)
+      );
+      padding: 14px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: slideUp 0.35s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    li.completed span {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    li span {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      margin-right: 8px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .high {
+      background: linear-gradient(90deg, #ff5f6d, #ffc371);
+    }
+
+    .medium {
+      background: linear-gradient(90deg, #fddb92, #d1fdff);
+    }
+
+    .low {
+      background: linear-gradient(90deg, #a1ffce, #faffd1);
+    }
+
+    .delete {
+      background: linear-gradient(90deg, #ff416c, #ff4b2b);
+      color: white;
+      border-radius: 10px;
+      padding: 6px 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .delete:hover {
+      transform: scale(1.12);
+    }
+
+    .stats {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 12px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00f5a0, #00d9f5, #a855f7);
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="todo-app">
+    <h2>✨ Smart To-Do List</h2>
+
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Enter task...">
+      <select id="priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+    <div class="stats" id="stats"></div>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const prioritySelect = document.getElementById("priority");
+    const taskList = document.getElementById("taskList");
+    const stats = document.getElementById("stats");
+    const progressBar = document.getElementById("progressBar");
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.className = task.completed ? "completed" : "";
+
+        li.innerHTML = `
+          <span onclick="toggleTask(${index})">
+            <span class="tag ${task.priority}">${task.priority.toUpperCase()}</span>
+            ${task.text}
+          </span>
+          <button class="delete" onclick="deleteTask(${index})">X</button>
+        `;
+
+        taskList.appendChild(li);
+      });
+
+      updateStats();
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const text = taskInput.value.trim();
+      const priority = prioritySelect.value;
+
+      if (text === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      tasks.push({ text, priority, completed: false });
+      taskInput.value = "";
+      renderTasks();
+    }
+
+    function toggleTask(index) {
+      tasks[index].completed = !tasks[index].completed;
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+
+    function updateStats() {
+      const completed = tasks.filter(t => t.completed).length;
+      stats.innerText = `Total Tasks: ${tasks.length} | Completed: ${completed}`;
+
+      const percent = tasks.length === 0 ? 0 : (completed / tasks.length) * 100;
+      progressBar.style.width = percent + "%";
+    }
+
+    taskInput.addEventListener("keypress", e => {
+      if (e.key === "Enter") addTask();
+    });
+
+    renderTasks();
+  </script>
+
+</body>
+</html>
